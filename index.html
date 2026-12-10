@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23F4EFE6'%3EG%3C/text%3E%3C/svg%3E" />
+  <title>The Wedding Gazette — Edisi Khusus Pernikahan</title>
+  <meta name="description" content="Edisi khusus undangan pernikahan digital bergaya koran klasik. Ketuk untuk membuka undangan lengkap." />
+
+  <!-- ========================================================================
+       DEPLOY CHECKLIST (WhatsApp / Open Graph Crawler does NOT execute JS):
+       Before launching on GitHub Pages, replace `username.github.io/repo-name`
+       with your actual HTTPS URL and keep `.jpg` (never `.webp`) + `?v=1`.
+       ======================================================================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://username.github.io/repo-name/" />
+  <meta property="og:title" content="The Wedding Gazette — Undangan Pernikahan Arga &amp; Nadira" />
+  <meta property="og:description" content="Sabtu, 20 Februari 2027 · Hotel Majapahit Surabaya. Ketuk untuk membaca edisi lengkap undangan pernikahan kami." />
+  <meta property="og:image" content="https://username.github.io/repo-name/assets/img/og-image.jpg?v=1" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=UnifrakturMaguntia&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styling Strategy:
+       UI/UX Testing Phase uses Tailwind Play CDN.
+       For Production Launch, compile with Tailwind Standalone CLI and swap to:
+       <link rel="stylesheet" href="./assets/css/output.css" /> -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#F4EFE6",
+            paperDark: "#E9E1D2",
+            ink: "#151412",
+            inkMuted: "#4E4A42",
+            crimson: "#8B2626",
+            desk: "#1B1A18"
+          },
+          fontFamily: {
+            masthead: ['"UnifrakturMaguntia"', "serif"],
+            headline: ['"Playfair Display"', "Georgia", "serif"],
+            editorial: ['"Newsreader"', "Georgia", "serif"],
+            mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./assets/css/custom.css" />
+</head>
+<body class="bg-desk text-ink gazette-viewport flex items-center justify-center">
+
+  <!-- Centered Mobile Newspaper Frame (max-w-[430px] on desktop) -->
+  <div
+    id="gazette-frame"
+    class="gazette-frame newsprint-surface relative flex flex-col border-x border-ink/30 overflow-hidden select-none"
+  >
+    <!-- ======================================================================
+         OPENING GATE (Single-Tap Synchronous Audio Unlock)
+         ====================================================================== -->
+    <section
+      id="opening-gate"
+      aria-label="Sampul Pembuka Undangan"
+      class="opening-gate newsprint-surface absolute inset-0 z-40 flex flex-col justify-between px-5 py-6 overflow-y-auto"
+    >
+      <div>
+        <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-inkMuted border-b border-ink pb-1.5">
+          <span data-bind="meta.volumeLabel">VOL. I</span>
+          <span data-bind="meta.editionNumber">NO. 01 / 2027</span>
+          <span data-bind="meta.city">SURABAYA</span>
+        </div>
+
+        <div class="text-center pt-4 pb-3 double-rule-bottom">
+          <p class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-crimson font-semibold" data-bind="meta.publicationSubhead">
+            EDISI KHUSUS PERNIKAHAN
+          </p>
+          <p class="font-masthead text-[clamp(1.95rem,8.8vw,2.45rem)] leading-none text-ink mt-2" data-bind="meta.publicationName">
+            The Wedding Gazette
+          </p>
+        </div>
+
+        <div class="mt-4 text-center">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted" data-bind="event.displayDate"></p>
+          <p class="font-headline font-black text-[34px] leading-[1.05] text-ink mt-1.5">
+            <span data-bind="couple.groomShort"></span>
+            <span class="italic font-normal text-crimson">&amp;</span>
+            <span data-bind="couple.brideShort"></span>
+          </p>
+        </div>
+
+        <div class="mt-4 gazette-photo-wrap p-1.5">
+          <div class="aspect-[16/10] w-full overflow-hidden">
+            <img
+              id="gate-cover-img"
+              src="./assets/img/cover.webp"
+              alt="Sampul Edisi Khusus Pernikahan"
+              class="w-full h-full object-cover gazette-photo"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div class="border border-ink bg-paperDark/70 px-4 py-3 text-center">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted">
+            Kepada Yth. Bapak/Ibu/Saudara/i
+          </p>
+          <p
+            id="gate-guest-name"
+            class="font-headline font-bold text-lg text-ink mt-1 break-words"
+          >
+            Tamu Kehormatan
+          </p>
+        </div>
+
+        <button
+          id="btn-open-invitation"
+          type="button"
+          class="mt-4 w-full bg-ink text-paper font-mono text-xs uppercase tracking-[0.16em] font-semibold py-3.5 px-4 border border-ink hover:bg-crimson hover:border-crimson active:scale-[0.99] transition-colors"
+        >
+          Buka Undangan &rarr;
+        </button>
+
+        <button
+          id="btn-skip-schedule"
+          type="button"
+          class="mt-2.5 w-full py-2 font-editorial italic text-[13px] text-inkMuted underline underline-offset-4 hover:text-crimson transition-colors"
+        >
+          Lewati langsung ke Jadwal &amp; Lokasi &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TOP STORY HEADER (7-Segment Progress + Optional AUTO + Mute Toggle)
+         ====================================================================== -->
+    <header
+      class="shrink-0 z-20 px-3 pt-2.5 pb-2 border-b border-ink bg-paper"
+      data-no-nav
+      data-no-swipe
+    >
+      <!-- 7 Progress Segments -->
+      <div class="grid grid-cols-7 gap-1 mb-2" aria-hidden="true">
+        <div class="story-progress-segment"><div class="story-progress-track"><div class="story-progress-fill"></div></div></div>
+        <div class="story-progress-segment"><div class="story-progress-track"><div class="story-progress-fill"></div></div></div>
+        <div class="story-progress-segment"><div class="story-progress-track"><div class="story-progress-fill"></div></div></div>
+        <div class="story-progress-segment"><div class="story-progress-track"><div class="story-progress-fill"></div></div></div>
+        <div class="story-progress-segment"><div class="story-progress-track"><div class="story-progress-fill"></div></div></div>
+        <div class="story-progress-segment"><div class="story-progress-track"><div class="story-progress-fill"></div></div></div>
+        <div class="story-progress-segment"><div class="story-progress-track"><div class="story-progress-fill"></div></div></div>
+      </div>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="font-masthead text-lg leading-none text-ink truncate" data-bind="meta.publicationName">
+            The Wedding Gazette
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-auto-toggle"
+            type="button"
+            aria-pressed="false"
+            class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-1 border border-ink bg-paper text-ink hover:bg-paperDark transition-colors"
+          >
+            <span id="auto-toggle-label">&#9654; AUTO</span>
+          </button>
+          <button
+            id="btn-audio-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Matikan suara"
+            class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-1 border border-ink bg-paperDark text-ink hover:bg-ink hover:text-paper transition-colors"
+          >
+            <span id="audio-toggle-label">SUARA</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         7 EDITORIAL SLIDES VIEWPORT
+         ====================================================================== -->
+    <main class="flex-1 min-h-0 relative overflow-hidden">
+
+      <!-- SLIDE 01: COVER (Front Page) -->
+      <article class="gazette-slide" data-slide="0" aria-label="Halaman 1: Cover">
+        <div class="gazette-slide-body px-4 py-3.5 select-text">
+          <div class="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-wider text-inkMuted pb-1.5 border-b border-ink">
+            <span data-bind="meta.editionNumber"></span>
+            <span data-bind="event.displayDate"></span>
+            <span data-bind="meta.city"></span>
+          </div>
+
+          <h1
+            class="font-headline font-black text-[28px] leading-[1.08] tracking-tight text-ink text-center mt-3"
+            data-bind="couple.coverHeadline"
+          ></h1>
+
+          <p
+            class="font-editorial text-[14.5px] leading-snug text-inkMuted text-center mt-2"
+            data-bind="couple.coverDeck"
+          ></p>
+
+          <figure class="mt-3 gazette-photo-wrap p-1.5">
+            <div class="aspect-[16/10] w-full overflow-hidden">
+              <img
+                id="slide1-cover-img"
+                src="./assets/img/cover.webp"
+                alt="Potret sampul mempelai"
+                class="w-full h-full object-cover gazette-photo"
+              />
+            </div>
+            <figcaption
+              class="font-editorial italic text-[11.5px] leading-snug text-inkMuted pt-1.5 px-0.5"
+              data-bind="couple.coverCaption"
+            ></figcaption>
+          </figure>
+
+          <div class="mt-3.5 border-y-2 border-ink bg-paperDark/60 px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-mono text-[9px] uppercase tracking-widest text-crimson font-semibold">
+                Tamu Undangan Edisi Ini
+              </p>
+              <p
+                id="cover-guest-name"
+                class="font-headline font-bold text-base text-ink truncate mt-0.5"
+              >
+                Tamu Kehormatan
+              </p>
+            </div>
+            <span class="shrink-0 font-mono text-[9px] uppercase tracking-wider border border-ink px-1.5 py-0.5 text-ink">
+              HAL. 01
+            </span>
+          </div>
+
+          <div class="mt-4 pb-2 flex items-center justify-between gap-2">
+            <p class="font-mono text-[10px] text-inkMuted">
+              Ketuk sisi kanan atau geser
+            </p>
+            <button
+              id="btn-cover-next"
+              type="button"
+              class="bg-ink text-paper font-mono text-[11px] uppercase tracking-wider font-semibold px-3.5 py-2 hover:bg-crimson transition-colors"
+            >
+              Berita Utama &rarr;
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 02: COUPLE PROFILE (Berita Utama) -->
+      <article class="gazette-slide" data-slide="1" aria-label="Halaman 2: Profil Mempelai">
+        <div class="gazette-slide-body px-4 py-3.5 select-text">
+          <div class="double-rule-bottom pb-1.5 flex items-baseline justify-between">
+            <h2 class="font-headline font-extrabold text-xl tracking-tight text-ink">
+              Berita Utama
+            </h2>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">
+              PROFIL MEMPELAI
+            </span>
+          </div>
+
+          <p class="font-editorial text-[13.5px] leading-relaxed text-inkMuted mt-2.5">
+            Dengan mengucap syukur atas segala rahmat-Nya, perkenankan kami memperkenalkan kedua mempelai yang akan mengikat janji suci pernikahan:
+          </p>
+
+          <!-- Groom & Bride Cards -->
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            <!-- Groom -->
+            <div class="border border-ink bg-paperDark/45 p-2 flex flex-col">
+              <figure class="aspect-[4/5] w-full overflow-hidden border border-ink bg-paperDark">
+                <img
+                  id="groom-photo"
+                  src="./assets/img/groom.webp"
+                  alt="Mempelai Pria"
+                  loading="lazy"
+                  class="w-full h-full object-cover gazette-photo"
+                />
+              </figure>
+              <p class="font-mono text-[9px] uppercase tracking-wider text-crimson font-semibold mt-2" data-bind="couple.groomCaption"></p>
+              <h3
+                class="font-headline font-bold text-[15px] leading-snug text-ink mt-0.5 break-words"
+                data-bind="couple.groomFull"
+              ></h3>
+              <p
+                class="font-editorial text-[12px] leading-snug text-inkMuted mt-1.5 break-words"
+                data-bind="couple.groomParents"
+              ></p>
+            </div>
+
+            <!-- Bride -->
+            <div class="border border-ink bg-paperDark/45 p-2 flex flex-col">
+              <figure class="aspect-[4/5] w-full overflow-hidden border border-ink bg-paperDark">
+                <img
+                  id="bride-photo"
+                  src="./assets/img/bride.webp"
+                  alt="Mempelai Wanita"
+                  loading="lazy"
+                  class="w-full h-full object-cover gazette-photo"
+                />
+              </figure>
+              <p class="font-mono text-[9px] uppercase tracking-wider text-crimson font-semibold mt-2" data-bind="couple.brideCaption"></p>
+              <h3
+                class="font-headline font-bold text-[15px] leading-snug text-ink mt-0.5 break-words"
+                data-bind="couple.brideFull"
+              ></h3>
+              <p
+                class="font-editorial text-[12px] leading-snug text-inkMuted mt-1.5 break-words"
+                data-bind="couple.brideParents"
+              ></p>
+            </div>
+          </div>
+
+          <!-- Editorial Quote -->
+          <blockquote class="mt-4 border-y-2 border-ink bg-paperDark/70 px-3.5 py-3">
+            <p
+              class="font-editorial italic text-[13.5px] leading-relaxed text-ink"
+              data-bind="couple.quote"
+            ></p>
+            <footer
+              class="font-mono text-[10px] uppercase tracking-widest text-crimson font-semibold mt-2 text-right"
+              data-bind="couple.quoteSource"
+            ></footer>
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- SLIDE 03: RELATIONSHIP RECAP (Wrapped Edition) -->
+      <article class="gazette-slide" data-slide="2" aria-label="Halaman 3: Kilas Balik Kisah">
+        <div class="gazette-slide-body px-4 py-3.5 select-text">
+          <div class="double-rule-bottom pb-1.5 flex items-baseline justify-between">
+            <h2 class="font-headline font-extrabold text-xl tracking-tight text-ink">
+              Edisi Kilas Balik
+            </h2>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">
+              DALAM ANGKA
+            </span>
+          </div>
+
+          <!-- 2x2 Wrapped Stats Grid -->
+          <div id="stats-grid" class="grid grid-cols-2 gap-2.5 mt-3"></div>
+
+          <!-- 3-Milestone Editorial Timeline -->
+          <div class="mt-4 pt-3 double-rule-top">
+            <h3 class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink font-semibold mb-2.5">
+              Linimasa Perjalanan Kami
+            </h3>
+            <ol id="timeline-list" class="space-y-3 border-l-2 border-ink pl-3.5 ml-1"></ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 04: PHOTO GALLERY (Photo Essay) -->
+      <article class="gazette-slide" data-slide="3" aria-label="Halaman 4: Galeri Foto">
+        <div class="gazette-slide-body px-4 py-3.5 select-text">
+          <div class="double-rule-bottom pb-1.5 flex items-baseline justify-between">
+            <h2 class="font-headline font-extrabold text-xl tracking-tight text-ink">
+              Esai Foto
+            </h2>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">
+              ARSIP PRAPERNIKAHAN
+            </span>
+          </div>
+
+          <p class="font-mono text-[10px] text-inkMuted mt-2">
+            Ketuk salah satu kliping foto untuk membuka tampilan penuh.
+          </p>
+
+          <div id="gallery-grid" class="grid grid-cols-2 gap-2.5 mt-3 pb-2"></div>
+        </div>
+      </article>
+
+      <!-- SLIDE 05: EVENT BULLETIN (Jadwal & Lokasi) -->
+      <article class="gazette-slide" data-slide="4" aria-label="Halaman 5: Jadwal dan Lokasi">
+        <div class="gazette-slide-body px-4 py-3.5 select-text">
+          <div class="double-rule-bottom pb-1.5 flex items-baseline justify-between">
+            <h2 class="font-headline font-extrabold text-xl tracking-tight text-ink">
+              Buletin Acara
+            </h2>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">
+              JADWAL &amp; LOKASI
+            </span>
+          </div>
+
+          <!-- Live Countdown -->
+          <div class="mt-3 border border-ink bg-ink text-paper p-3">
+            <p class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-paper/80 text-center" data-bind="event.displayDate"></p>
+            <div class="grid grid-cols-4 gap-2 mt-2 text-center">
+              <div class="border border-paper/25 py-1.5">
+                <span id="cd-days" class="block font-headline font-bold text-2xl leading-none tabular-nums">00</span>
+                <span class="block font-mono text-[9px] uppercase tracking-wider text-paper/75 mt-1">Hari</span>
+              </div>
+              <div class="border border-paper/25 py-1.5">
+                <span id="cd-hours" class="block font-headline font-bold text-2xl leading-none tabular-nums">00</span>
+                <span class="block font-mono text-[9px] uppercase tracking-wider text-paper/75 mt-1">Jam</span>
+              </div>
+              <div class="border border-paper/25 py-1.5">
+                <span id="cd-minutes" class="block font-headline font-bold text-2xl leading-none tabular-nums">00</span>
+                <span class="block font-mono text-[9px] uppercase tracking-wider text-paper/75 mt-1">Menit</span>
+              </div>
+              <div class="border border-paper/25 py-1.5">
+                <span id="cd-seconds" class="block font-headline font-bold text-2xl leading-none tabular-nums">00</span>
+                <span class="block font-mono text-[9px] uppercase tracking-wider text-paper/75 mt-1">Detik</span>
+              </div>
+            </div>
+            <p id="cd-status" class="hidden font-mono text-[10px] uppercase tracking-widest text-center text-paper mt-2"></p>
+          </div>
+
+          <!-- Akad & Resepsi Blocks -->
+          <div class="grid grid-cols-1 gap-2.5 mt-3">
+            <div class="border border-ink bg-paperDark/55 p-3">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-headline font-bold text-base text-ink" data-bind="event.akadTitle">Akad Nikah</h3>
+                <span class="font-mono text-[11px] font-semibold text-crimson" data-bind="event.akadTime"></span>
+              </div>
+              <p class="font-editorial text-[13.5px] text-ink mt-1" data-bind="event.akadVenue"></p>
+            </div>
+
+            <div class="border border-ink bg-paperDark/55 p-3">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-headline font-bold text-base text-ink" data-bind="event.resepsiTitle">Resepsi</h3>
+                <span class="font-mono text-[11px] font-semibold text-crimson" data-bind="event.resepsiTime"></span>
+              </div>
+              <p class="font-editorial text-[13.5px] text-ink mt-1" data-bind="event.resepsiVenue"></p>
+            </div>
+          </div>
+
+          <!-- Full 3-Line Address & Dresscode -->
+          <div class="mt-3 border-y border-ink py-2.5 space-y-2">
+            <div>
+              <p class="font-mono text-[9.5px] uppercase tracking-widest text-inkMuted">Alamat Lengkap</p>
+              <p class="font-editorial text-[13.5px] leading-snug text-ink mt-0.5 break-words" data-bind="event.fullAddress"></p>
+            </div>
+            <div class="pt-1.5 border-t border-ink/20">
+              <p class="font-mono text-[9.5px] uppercase tracking-widest text-inkMuted">Busana / Dresscode</p>
+              <p class="font-headline font-bold text-sm text-ink mt-0.5" data-bind="event.dresscode"></p>
+              <p class="font-editorial text-xs text-inkMuted mt-0.5" data-bind="event.dresscodeNote"></p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 mt-3.5 pb-2">
+            <a
+              id="btn-google-maps"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-center bg-ink text-paper font-mono text-[10.5px] uppercase tracking-wider font-semibold py-2.5 px-3 border border-ink hover:bg-crimson hover:border-crimson transition-colors"
+            >
+              Buka Google Maps
+            </a>
+            <a
+              id="btn-google-calendar"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-center bg-paperDark text-ink font-mono text-[10.5px] uppercase tracking-wider font-semibold py-2.5 px-3 border border-ink hover:bg-ink hover:text-paper transition-colors"
+            >
+              + Google Calendar
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 06: RSVP & GUESTBOOK (Surat Pembaca) -->
+      <article class="gazette-slide" data-slide="5" aria-label="Halaman 6: RSVP dan Surat Pembaca">
+        <div class="gazette-slide-body px-4 py-3.5 select-text">
+          <div class="double-rule-bottom pb-1.5 flex items-baseline justify-between">
+            <h2 class="font-headline font-extrabold text-xl tracking-tight text-ink">
+              Surat Pembaca
+            </h2>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">
+              RSVP &amp; DOA RESTU
+            </span>
+          </div>
+
+          <!-- RSVP Form -->
+          <form id="rsvp-form" class="mt-3 space-y-2.5 border border-ink bg-paperDark/50 p-3" novalidate>
+            <!-- Anti-spam hidden honeypot field -->
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="company_url">Company URL</label>
+              <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div>
+              <label for="rsvp-name" class="block font-mono text-[10px] uppercase tracking-wider text-ink font-semibold">
+                Nama Lengkap
+              </label>
+              <input
+                id="rsvp-name"
+                name="guest_name"
+                type="text"
+                maxlength="100"
+                required
+                placeholder="Nama Bapak/Ibu/Saudara/i"
+                class="mt-1 w-full border border-ink bg-paper px-2.5 py-2 font-editorial text-sm text-ink focus:outline-none focus:ring-2 focus:ring-crimson"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <fieldset>
+                <legend class="font-mono text-[10px] uppercase tracking-wider text-ink font-semibold mb-1">
+                  Kehadiran
+                </legend>
+                <div class="grid grid-cols-1 gap-1.5">
+                  <label class="flex items-center gap-1.5 border border-ink bg-paper px-2 py-1.5 cursor-pointer font-mono text-[10px] font-semibold">
+                    <input type="radio" name="attendance" value="HADIR" checked class="accent-ink" />
+                    <span>HADIR</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 border border-ink bg-paper px-2 py-1.5 cursor-pointer font-mono text-[10px] font-semibold">
+                    <input type="radio" name="attendance" value="DOA DARI JAUH" class="accent-ink" />
+                    <span>DOA DARI JAUH</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div id="rsvp-guest-count-wrap" class="flex flex-col justify-between">
+                <label for="rsvp-guest-count" class="block font-mono text-[10px] uppercase tracking-wider text-ink font-semibold">
+                  Jumlah Tamu
+                </label>
+                <select
+                  id="rsvp-guest-count"
+                  name="guest_count"
+                  class="mt-1 w-full border border-ink bg-paper px-2.5 py-2 font-mono text-xs text-ink focus:outline-none focus:ring-2 focus:ring-crimson"
+                >
+                  <option value="1">1 Orang</option>
+                  <option value="2">2 Orang</option>
+                  <option value="3">3 Orang</option>
+                  <option value="4">4 Orang</option>
+                  <option value="5">5 Orang</option>
+                </select>
+                <p class="font-editorial italic text-[11px] text-inkMuted mt-1">
+                  Hanya untuk tamu yang hadir.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="rsvp-message" class="font-mono text-[10px] uppercase tracking-wider text-ink font-semibold">
+                  Ucapan &amp; Doa
+                </label>
+                <span id="rsvp-char-count" class="font-mono text-[9.5px] text-inkMuted">0 / 500</span>
+              </div>
+              <textarea
+                id="rsvp-message"
+                name="message"
+                rows="3"
+                maxlength="500"
+                required
+                placeholder="Tuliskan doa restu atau pesan singkat untuk kedua mempelai..."
+                class="mt-1 w-full border border-ink bg-paper px-2.5 py-2 font-editorial text-sm text-ink focus:outline-none focus:ring-2 focus:ring-crimson resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              id="rsvp-submit-btn"
+              type="submit"
+              class="w-full bg-ink text-paper font-mono text-[11px] uppercase tracking-[0.14em] font-semibold py-2.5 px-4 border border-ink hover:bg-crimson hover:border-crimson disabled:opacity-60 transition-colors"
+            >
+              Kirim Konfirmasi &amp; Doa
+            </button>
+          </form>
+
+          <!-- Live Wishes Feed -->
+          <div class="mt-4 pb-2">
+            <div class="flex items-center justify-between border-b-2 border-ink pb-1.5">
+              <div class="flex items-center gap-2">
+                <h3 class="font-headline font-bold text-base text-ink">Kiriman Tamu</h3>
+                <span id="wishes-count" class="font-mono text-[10px] text-inkMuted">0 ucapan</span>
+              </div>
+              <button
+                id="btn-refresh-wishes"
+                type="button"
+                class="font-mono text-[10px] uppercase tracking-wider text-crimson underline underline-offset-2"
+              >
+                Muat Ulang
+              </button>
+            </div>
+
+            <p
+              id="rsvp-mode-badge"
+              class="hidden mt-2 font-mono text-[9.5px] uppercase tracking-wider text-inkMuted bg-paperDark px-2 py-1 border border-ink/30"
+            ></p>
+
+            <div id="wishes-list" class="mt-2"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 07: DIGITAL GIFT & COLOPHON (Tanda Kasih) -->
+      <article class="gazette-slide" data-slide="6" aria-label="Halaman 7: Tanda Kasih dan Kolofon">
+        <div class="gazette-slide-body px-4 py-3.5 select-text">
+          <div class="double-rule-bottom pb-1.5 flex items-baseline justify-between">
+            <h2 class="font-headline font-extrabold text-xl tracking-tight text-ink">
+              Tanda Kasih
+            </h2>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">
+              KADO DIGITAL
+            </span>
+          </div>
+
+          <p
+            class="font-editorial text-[13.5px] leading-relaxed text-inkMuted mt-2.5"
+            data-bind="gifts.intro"
+          ></p>
+
+          <!-- Bank Accounts rendered from config -->
+          <div id="gift-accounts-list" class="mt-3 space-y-2.5"></div>
+
+          <!-- Physical Gift Address -->
+          <div id="gift-address-card" class="mt-3 border border-ink bg-paperDark/60 p-3"></div>
+
+          <!-- Vintage Colophon & Replay -->
+          <footer class="mt-5 pt-3.5 double-rule-top text-center pb-2">
+            <p class="font-masthead text-2xl text-ink" data-bind="meta.publicationName">
+              The Wedding Gazette
+            </p>
+            <p class="font-editorial italic text-xs text-inkMuted mt-1">
+              Terima kasih telah menjadi bagian dari kisah dan doa terbaik bagi kami.
+            </p>
+            <p class="font-headline font-bold text-base text-ink mt-1.5">
+              <span data-bind="couple.groomShort"></span> &amp; <span data-bind="couple.brideShort"></span>
+            </p>
+            <p class="font-mono text-[9.5px] uppercase tracking-widest text-inkMuted mt-1">
+              <span data-bind="meta.editionNumber"></span> · <span data-bind="meta.city"></span>
+            </p>
+
+            <button
+              id="btn-replay-edition"
+              type="button"
+              class="mt-4 inline-flex items-center justify-center gap-1.5 border border-ink bg-paper px-4 py-2 font-mono text-[10.5px] uppercase tracking-wider font-semibold text-ink hover:bg-ink hover:text-paper transition-colors"
+            >
+              &#8634; Baca Ulang dari Halaman 01
+            </button>
+          </footer>
+        </div>
+      </article>
+    </main>
+
+    <!-- ======================================================================
+         STICKY BOTTOM INDEX BAR (7 Labeled Slides, Safe-Area Protected)
+         ====================================================================== -->
+    <nav
+      aria-label="Indeks Halaman Undangan"
+      class="gazette-bottom-nav shrink-0 z-20 border-t-2 border-ink bg-paper px-2 pt-2"
+      data-no-nav
+      data-no-swipe
+    >
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button type="button" class="index-btn shrink-0 font-mono text-[10px] font-medium px-2 py-1.5 whitespace-nowrap" data-index="0">01 Cover</button>
+        <button type="button" class="index-btn shrink-0 font-mono text-[10px] font-medium px-2 py-1.5 whitespace-nowrap" data-index="1">02 Mempelai</button>
+        <button type="button" class="index-btn shrink-0 font-mono text-[10px] font-medium px-2 py-1.5 whitespace-nowrap" data-index="2">03 Kisah</button>
+        <button type="button" class="index-btn shrink-0 font-mono text-[10px] font-medium px-2 py-1.5 whitespace-nowrap" data-index="3">04 Galeri</button>
+        <button type="button" class="index-btn shrink-0 font-mono text-[10px] font-medium px-2 py-1.5 whitespace-nowrap" data-index="4">05 Jadwal</button>
+        <button type="button" class="index-btn shrink-0 font-mono text-[10px] font-medium px-2 py-1.5 whitespace-nowrap" data-index="5">06 RSVP</button>
+        <button type="button" class="index-btn shrink-0 font-mono text-[10px] font-medium px-2 py-1.5 whitespace-nowrap" data-index="6">07 Kado</button>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         CUSTOM TOAST NOTIFICATION (Never uses window.alert)
+         ====================================================================== -->
+    <div
+      id="gazette-toast"
+      role="status"
+      aria-live="polite"
+      class="gazette-toast is-hidden fixed left-1/2 bottom-16 z-50 w-[90%] max-w-[390px] bg-ink text-paper border border-paper/30 px-3.5 py-2.5 font-mono text-[11px] text-center"
+    ></div>
+  </div>
+
+  <!-- ========================================================================
+       PHOTO ESSAY LIGHTBOX MODAL (<dialog>)
+       ======================================================================== -->
+  <dialog
+    id="gazette-lightbox"
+    class="gazette-lightbox"
+    aria-label="Penampil Foto Galeri"
+  >
+    <div class="w-full h-full flex flex-col justify-between p-4 max-w-[480px] mx-auto">
+      <div class="flex items-center justify-between border-b border-paper/25 pb-2.5">
+        <span id="lightbox-meta" class="font-mono text-[11px] uppercase tracking-widest text-paper/80">
+          ARSIP 01 · 1 / 6
+        </span>
+        <button
+          id="lightbox-close"
+          type="button"
+          class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 border border-paper/40 text-paper hover:bg-paper hover:text-ink transition-colors"
+        >
+          &#10005; Tutup
+        </button>
+      </div>
+
+      <div class="flex-1 min-h-0 flex items-center justify-center py-4">
+        <img
+          id="lightbox-img"
+          src="./assets/img/gallery-01.webp"
+          alt="Foto galeri diperbesar"
+          class="max-h-full max-w-full object-contain border border-paper/30 gazette-photo"
+        />
+      </div>
+
+      <div class="border-t border-paper/25 pt-3">
+        <p id="lightbox-caption" class="font-editorial italic text-sm text-paper/90 text-center leading-snug"></p>
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <button
+            id="lightbox-prev"
+            type="button"
+            class="border border-paper/40 py-2 font-mono text-[11px] uppercase tracking-wider text-paper hover:bg-paper hover:text-ink transition-colors"
+          >
+            &larr; Sebelumnya
+          </button>
+          <button
+            id="lightbox-next"
+            type="button"
+            class="border border-paper/40 py-2 font-mono text-[11px] uppercase tracking-wider text-paper hover:bg-paper hover:text-ink transition-colors"
+          >
+            Berikutnya &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modular Vanilla JS (Relative GitHub Pages paths, strict dependency order) -->
+  <script defer src="./assets/js/wedding-config.js"></script>
+  <script defer src="./assets/js/utils.js"></script>
+  <script defer src="./assets/js/audio.js"></script>
+  <script defer src="./assets/js/story.js"></script>
+  <script defer src="./assets/js/gallery.js"></script>
+  <script defer src="./assets/js/rsvp.js"></script>
+  <script defer src="./assets/js/main.js"></script>
+</body>
+</html>

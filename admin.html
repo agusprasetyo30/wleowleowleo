@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23F4EFE6'%3EG%3C/text%3E%3C/svg%3E" />
+  <title>Meja Redaksi — Generator Tautan WhatsApp</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Playfair+Display:wght@700;800&family=UnifrakturMaguntia&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Swap to ./assets/css/output.css when compiling with Tailwind Standalone CLI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#F4EFE6",
+            paperDark: "#E9E1D2",
+            ink: "#151412",
+            inkMuted: "#4E4A42",
+            crimson: "#8B2626",
+            desk: "#1B1A18"
+          },
+          fontFamily: {
+            masthead: ['"UnifrakturMaguntia"', "serif"],
+            headline: ['"Playfair Display"', "Georgia", "serif"],
+            editorial: ['"Newsreader"', "Georgia", "serif"],
+            mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./assets/css/custom.css" />
+</head>
+<body class="bg-desk text-ink min-h-screen flex items-start sm:items-center justify-center p-3 sm:p-6">
+
+  <div class="w-full max-w-[460px] newsprint-surface border border-ink p-5">
+    <!-- Header -->
+    <header class="double-rule-bottom pb-3 text-center">
+      <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-crimson font-semibold">
+        MEJA REDAKSI · INTERNAL ONLY
+      </p>
+      <h1 class="font-masthead text-[clamp(1.7rem,7.5vw,2rem)] text-ink mt-1" id="admin-pub-name">
+        The Wedding Gazette
+      </h1>
+      <p class="font-editorial italic text-xs text-inkMuted mt-1">
+        Generator Tautan &amp; Pesan Undangan WhatsApp
+      </p>
+    </header>
+
+    <!-- PIN Gate -->
+    <section id="pin-gate" class="mt-5">
+      <form id="pin-form" class="space-y-3" novalidate>
+        <div>
+          <label for="pin-input" class="block font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">
+            Masukkan PIN Redaksi
+          </label>
+          <input
+            id="pin-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="PIN (contoh: 2027)"
+            class="mt-1.5 w-full border border-ink bg-paper px-3 py-2.5 font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-crimson"
+          />
+          <p id="pin-error" class="hidden font-mono text-[10.5px] text-crimson mt-1.5">
+            PIN tidak sesuai. Periksa konfigurasi di wedding-config.js.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-ink text-paper font-mono text-xs uppercase tracking-[0.15em] font-semibold py-3 border border-ink hover:bg-crimson hover:border-crimson transition-colors"
+        >
+          Buka Meja Redaksi &rarr;
+        </button>
+      </form>
+
+      <div class="mt-4 pt-3 border-t border-ink/25 text-center">
+        <a
+          href="./index.html"
+          class="font-mono text-[10.5px] uppercase tracking-wider text-inkMuted underline underline-offset-4 hover:text-crimson"
+        >
+          &larr; Kembali ke Halaman Undangan
+        </a>
+      </div>
+    </section>
+
+    <!-- Generator Workspace (Hidden until PIN unlocked) -->
+    <main id="admin-workspace" class="hidden mt-4 space-y-4">
+      <div>
+        <label for="base-url-input" class="block font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">
+          URL Dasar Undangan (GitHub Pages)
+        </label>
+        <input
+          id="base-url-input"
+          type="url"
+          class="mt-1 w-full border border-ink bg-paper px-2.5 py-2 font-mono text-xs text-ink focus:outline-none focus:ring-2 focus:ring-crimson"
+        />
+      </div>
+
+      <div>
+        <label for="guest-name-input" class="block font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">
+          Nama Tamu Undangan
+        </label>
+        <input
+          id="guest-name-input"
+          type="text"
+          maxlength="100"
+          placeholder="Contoh: Bpk. Dr. Ahmad Fauzi &amp; Ibu"
+          class="mt-1 w-full border border-ink bg-paper px-2.5 py-2 font-editorial text-sm text-ink focus:outline-none focus:ring-2 focus:ring-crimson"
+        />
+      </div>
+
+      <fieldset>
+        <legend class="font-mono text-[10px] uppercase tracking-wider font-semibold text-ink mb-1.5">
+          Gaya Bahasa Pesan
+        </legend>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center justify-center gap-2 border border-ink bg-paper px-3 py-2 cursor-pointer font-mono text-xs font-semibold">
+            <input type="radio" name="tone" value="formal" checked class="accent-ink" />
+            <span>Formal</span>
+          </label>
+          <label class="flex items-center justify-center gap-2 border border-ink bg-paper px-3 py-2 cursor-pointer font-mono text-xs font-semibold">
+            <input type="radio" name="tone" value="santai" class="accent-ink" />
+            <span>Santai</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Encoded URL Preview -->
+      <div class="border border-ink bg-paperDark/60 p-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[9.5px] uppercase tracking-wider text-crimson font-semibold">
+            Tautan Personal (?to=)
+          </span>
+          <button
+            id="btn-copy-link"
+            type="button"
+            class="font-mono text-[10px] uppercase tracking-wider underline underline-offset-2 text-ink hover:text-crimson"
+          >
+            Salin Tautan
+          </button>
+        </div>
+        <p id="generated-url-display" class="font-mono text-[11px] text-ink break-all mt-1"></p>
+      </div>
+
+      <!-- Live Message Preview -->
+      <div>
+        <label for="message-preview" class="block font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">
+          Pratinjau Pesan WhatsApp (Dapat Diedit)
+        </label>
+        <textarea
+          id="message-preview"
+          rows="9"
+          class="mt-1 w-full border border-ink bg-paper p-2.5 font-editorial text-[13.5px] leading-relaxed text-ink focus:outline-none focus:ring-2 focus:ring-crimson"
+        ></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          id="btn-copy-message"
+          type="button"
+          class="border border-ink bg-paperDark text-ink font-mono text-[11px] uppercase tracking-wider font-semibold py-2.5 px-3 hover:bg-ink hover:text-paper transition-colors"
+        >
+          Salin Pesan
+        </button>
+        <a
+          id="btn-open-wa"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-center border border-ink bg-ink text-paper font-mono text-[11px] uppercase tracking-wider font-semibold py-2.5 px-3 hover:bg-crimson hover:border-crimson transition-colors"
+        >
+          Buka di WhatsApp &rarr;
+        </a>
+      </div>
+
+      <div class="pt-3 border-t border-ink/25 flex items-center justify-between">
+        <a
+          id="btn-preview-invite"
+          href="./index.html"
+          class="font-mono text-[10.5px] uppercase tracking-wider text-ink underline underline-offset-4 hover:text-crimson"
+        >
+          Pratinjau Undangan &rarr;
+        </a>
+        <button
+          id="btn-lock-admin"
+          type="button"
+          class="font-mono text-[10.5px] uppercase tracking-wider text-inkMuted hover:text-crimson"
+        >
+          Kunci Halaman
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="gazette-toast"
+    role="status"
+    aria-live="polite"
+    class="gazette-toast is-hidden fixed left-1/2 bottom-6 z-50 w-[90%] max-w-[390px] bg-ink text-paper border border-paper/30 px-3.5 py-2.5 font-mono text-[11px] text-center"
+  ></div>
+
+  <script defer src="./assets/js/wedding-config.js"></script>
+  <script defer src="./assets/js/utils.js"></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+
+      const config = window.WEDDING_CONFIG || {};
+      const utils = window.Gazette && window.Gazette.utils;
+      const expectedPin = String((config.admin && config.admin.pin) || "2027");
+
+      const pubNameEl = document.getElementById("admin-pub-name");
+      if (pubNameEl && config.meta && config.meta.publicationName) {
+        pubNameEl.textContent = config.meta.publicationName;
+      }
+
+      const pinGate = document.getElementById("pin-gate");
+      const workspace = document.getElementById("admin-workspace");
+      const pinForm = document.getElementById("pin-form");
+      const pinInput = document.getElementById("pin-input");
+      const pinError = document.getElementById("pin-error");
+
+      const baseUrlInput = document.getElementById("base-url-input");
+      const guestInput = document.getElementById("guest-name-input");
+      const toneRadios = document.querySelectorAll('input[name="tone"]');
+      const urlDisplay = document.getElementById("generated-url-display");
+      const msgPreview = document.getElementById("message-preview");
+      const copyLinkBtn = document.getElementById("btn-copy-link");
+      const copyMsgBtn = document.getElementById("btn-copy-message");
+      const waBtn = document.getElementById("btn-open-wa");
+      const previewInviteLink = document.getElementById("btn-preview-invite");
+      const lockBtn = document.getElementById("btn-lock-admin");
+
+      function detectDefaultBaseUrl() {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          const base = window.location.href.replace(/admin\.html.*$/i, "");
+          if (base) return base;
+        }
+        return (config.meta && config.meta.siteUrl) || "https://username.github.io/repo-name/";
+      }
+
+      function normalizeBaseUrl(raw) {
+        const trimmed = (raw || "").trim();
+        if (!trimmed) return detectDefaultBaseUrl();
+        return trimmed.replace(/index\.html$/i, "");
+      }
+
+      function buildInviteUrl() {
+        const base = normalizeBaseUrl(baseUrlInput.value);
+        const guest = guestInput.value.trim();
+        if (!guest) return base;
+        const sep = base.indexOf("?") === -1 ? "?" : "&";
+        return base + sep + "to=" + encodeURIComponent(guest);
+      }
+
+      function getSelectedTone() {
+        const checked = Array.prototype.find.call(toneRadios, function (r) {
+          return r.checked;
+        });
+        return checked ? checked.value : "formal";
+      }
+
+      function buildTemplateMessage(url) {
+        const guest = guestInput.value.trim() || "Bapak/Ibu/Saudara/i";
+        const couple = config.couple || {};
+        const ev = config.event || {};
+        const names = (couple.groomShort || "Arga") + " & " + (couple.brideShort || "Nadira");
+        const dateLabel = ev.displayDate || "Sabtu, 20 Februari 2027";
+        const venue = ev.akadVenue || "Surabaya";
+
+        if (getSelectedTone() === "santai") {
+          return (
+            "Halo " + guest + "!\n\n" +
+            "Kabar bahagia nih — kami (" + names + ") insyaAllah akan melangsungkan pernikahan pada " +
+            dateLabel + " di " + venue + ".\n\n" +
+            "Edisi khusus undangan kami bisa langsung dibaca di sini ya:\n" +
+            url + "\n\n" +
+            "Besar harapan kami kamu bisa hadir atau mengirimkan doa terbaik dari jauh. Terima kasih banyak!"
+          );
+        }
+
+        return (
+          "Kepada Yth.\n" + guest + "\n\n" +
+          "Assalamu'alaikum Wr. Wb. / Salam Sejahtera,\n\n" +
+          "Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:\n\n" +
+          names + "\n" +
+          dateLabel + "\n" +
+          venue + "\n\n" +
+          "Informasi lengkap acara dan konfirmasi kehadiran dapat diakses melalui tautan berikut:\n" +
+          url + "\n\n" +
+          "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu. Terima kasih."
+        );
+      }
+
+      function updateWhatsAppHref() {
+        waBtn.href = "https://wa.me/?text=" + encodeURIComponent(msgPreview.value);
+      }
+
+      function refreshPreview() {
+        const inviteUrl = buildInviteUrl();
+        urlDisplay.textContent = inviteUrl;
+        msgPreview.value = buildTemplateMessage(inviteUrl);
+        updateWhatsAppHref();
+
+        const guest = guestInput.value.trim();
+        previewInviteLink.href = guest
+          ? "./index.html?to=" + encodeURIComponent(guest)
+          : "./index.html";
+      }
+
+      pinForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (pinInput.value.trim() === expectedPin) {
+          pinError.classList.add("hidden");
+          pinGate.classList.add("hidden");
+          workspace.classList.remove("hidden");
+          baseUrlInput.value = detectDefaultBaseUrl();
+          refreshPreview();
+          guestInput.focus();
+        } else {
+          pinError.classList.remove("hidden");
+          pinInput.focus();
+        }
+      });
+
+      lockBtn.addEventListener("click", function () {
+        pinInput.value = "";
+        workspace.classList.add("hidden");
+        pinGate.classList.remove("hidden");
+      });
+
+      baseUrlInput.addEventListener("input", refreshPreview);
+      guestInput.addEventListener("input", refreshPreview);
+      Array.prototype.forEach.call(toneRadios, function (radio) {
+        radio.addEventListener("change", refreshPreview);
+      });
+      msgPreview.addEventListener("input", updateWhatsAppHref);
+
+      copyLinkBtn.addEventListener("click", function () {
+        if (utils) utils.copyText(buildInviteUrl(), "Tautan undangan disalin");
+      });
+
+      copyMsgBtn.addEventListener("click", function () {
+        if (utils) utils.copyText(msgPreview.value, "Pesan WhatsApp berhasil disalin");
+      });
+    });
+  </script>
+</body>
+</html>

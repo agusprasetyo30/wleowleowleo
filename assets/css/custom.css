@@ -1,0 +1,260 @@
+/* The Wedding Gazette — Editorial Stylesheet (GitHub Pages Safe, Zero External Paths) */
+
+:root {
+  --gazette-paper: #F4EFE6;
+  --gazette-paper-dark: #E9E1D2;
+  --gazette-ink: #151412;
+  --gazette-ink-muted: #4E4A42;
+  --gazette-crimson: #8B2626;
+  --gazette-desk: #1B1A18;
+  --story-duration: 7500ms;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--gazette-desk);
+  color: var(--gazette-ink);
+  font-family: "Newsreader", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Mobile viewport height with 100vh fallback for older WebViews */
+.gazette-viewport {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Newsprint paper surface with inline SVG grain (zero external asset requests) */
+.newsprint-surface {
+  background-color: var(--gazette-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.gazette-frame {
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  overscroll-behavior: contain;
+}
+
+/* Vintage newspaper rules */
+.double-rule-y {
+  border-top: 2px solid var(--gazette-ink);
+  border-bottom: 1px solid var(--gazette-ink);
+  box-shadow: inset 0 3px 0 var(--gazette-paper), inset 0 4px 0 var(--gazette-ink);
+}
+
+.double-rule-top {
+  border-top: 3px double var(--gazette-ink);
+}
+
+.double-rule-bottom {
+  border-bottom: 3px double var(--gazette-ink);
+}
+
+/* Vintage monochrome halftone-feel photo treatment */
+.gazette-photo {
+  filter: grayscale(100%) contrast(1.12) sepia(12%);
+  transition: filter 220ms ease;
+}
+
+.gazette-photo-wrap {
+  background-color: var(--gazette-paper-dark);
+  border: 1px solid var(--gazette-ink);
+}
+
+/* Editorial drop cap */
+.gazette-dropcap::first-letter {
+  float: left;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.8rem;
+  line-height: 0.85;
+  font-weight: 800;
+  padding-right: 0.35rem;
+  padding-top: 0.15rem;
+  color: var(--gazette-ink);
+}
+
+/* Slide containers */
+.gazette-slide {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.gazette-slide.is-active {
+  display: flex;
+  animation: gazetteFadeSlide 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gazette-slide-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 20, 18, 0.25) transparent;
+}
+
+.gazette-slide-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.gazette-slide-body::-webkit-scrollbar-thumb {
+  background-color: rgba(21, 20, 18, 0.25);
+}
+
+/* Opening Gate transition */
+.opening-gate {
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.opening-gate.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+/* Top story progress segments */
+.story-progress-track {
+  background-color: rgba(21, 20, 18, 0.18);
+  height: 3px;
+  overflow: hidden;
+}
+
+.story-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--gazette-ink);
+  transform-origin: left center;
+}
+
+.story-progress-segment.is-complete .story-progress-fill {
+  width: 100%;
+}
+
+.story-progress-segment.is-current .story-progress-fill {
+  width: 100%;
+  background-color: var(--gazette-crimson);
+}
+
+.story-progress-segment.is-auto-running .story-progress-fill {
+  width: 0%;
+  background-color: var(--gazette-crimson);
+  animation: storyProgressFill var(--story-duration) linear forwards;
+}
+
+.story-progress-segment.is-auto-paused .story-progress-fill {
+  animation-play-state: paused;
+}
+
+/* Sticky Bottom Index Bar with iOS safe-area support */
+.gazette-bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.index-btn {
+  border: 1px solid transparent;
+  color: var(--gazette-ink-muted);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.index-btn.is-active {
+  background-color: var(--gazette-ink);
+  color: var(--gazette-paper);
+  border-color: var(--gazette-ink);
+}
+
+/* Accessible Lightbox Dialog */
+.gazette-lightbox {
+  margin: 0;
+  padding: 0;
+  max-width: 100vw;
+  max-height: 100vh;
+  max-height: 100dvh;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: rgba(21, 20, 18, 0.94);
+  color: var(--gazette-paper);
+}
+
+.gazette-lightbox::backdrop {
+  background: rgba(21, 20, 18, 0.94);
+}
+
+/* Toast notification */
+.gazette-toast {
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.gazette-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.gazette-toast.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+}
+
+/* Tabular numbers for countdown & stats */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden honeypot field */
+.honeypot-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes gazetteFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes storyProgressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gazette-slide.is-active,
+  .opening-gate,
+  .gazette-toast,
+  .story-progress-segment.is-auto-running .story-progress-fill {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
