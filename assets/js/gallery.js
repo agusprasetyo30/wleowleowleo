@@ -13,9 +13,14 @@
     imgEl: null,
     captionEl: null,
     metaEl: null,
+    counterEl: null,
     touchStartX: 0,
     touchStartY: 0
   };
+
+  function padTwo(num) {
+    return String(num).padStart(2, "0");
+  }
 
   function renderLightboxItem() {
     const item = state.items[state.currentIndex];
@@ -25,12 +30,15 @@
     state.imgEl.alt = item.alt || item.caption || "Foto galeri pernikahan";
 
     if (state.captionEl) {
-      state.captionEl.textContent = item.caption || "";
+      state.captionEl.textContent = item.caption ? "“" + item.caption + "”" : "";
     }
     if (state.metaEl) {
-      const label = item.dateLabel ? item.dateLabel + " · " : "";
       state.metaEl.textContent =
-        label + (state.currentIndex + 1) + " / " + state.items.length;
+        item.dateLabel || "FIG. " + padTwo(state.currentIndex + 1);
+    }
+    if (state.counterEl) {
+      state.counterEl.textContent =
+        "FIG. " + padTwo(state.currentIndex + 1) + " / " + padTwo(state.items.length);
     }
   }
 
@@ -82,41 +90,39 @@
     state.items.forEach(function (item, idx) {
       const figure = createEl(
         "figure",
-        "group border border-ink bg-paperDark/60 p-1.5 cursor-pointer flex flex-col"
+        "border border-ink p-1 bg-paperDark/35 cursor-pointer group hover:border-crimson transition"
       );
 
       const trigger = createEl(
         "button",
-        "block w-full text-left focus:outline-none focus:ring-2 focus:ring-crimson"
+        "block w-full text-left focus:outline-none focus:ring-2 focus:ring-crimson cursor-pointer"
       );
       trigger.type = "button";
       trigger.setAttribute("aria-label", "Buka foto: " + (item.caption || item.alt));
 
-      const imgWrap = createEl("div", "aspect-[4/5] w-full overflow-hidden bg-paperDark border border-ink/80");
+      const imgWrap = createEl("div", "relative aspect-[4/3] overflow-hidden bg-ink/10");
       const img = document.createElement("img");
       img.src = item.src;
       img.alt = item.alt || "Foto galeri";
       img.loading = "lazy";
       img.decoding = "async";
-      img.className = "w-full h-full object-cover gazette-photo group-hover:scale-[1.02] transition-transform duration-300";
+      img.className = "w-full h-full object-cover photo-gazette group-hover:scale-105";
+
+      const figBadge = createEl(
+        "span",
+        "absolute bottom-1 left-1 bg-paper/90 text-ink px-1 py-0.5 font-mono text-[8px] border border-ink/40",
+        "FIG. " + padTwo(idx + 1)
+      );
 
       imgWrap.appendChild(img);
+      imgWrap.appendChild(figBadge);
       trigger.appendChild(imgWrap);
 
-      const capWrap = createEl("figcaption", "pt-1.5 px-0.5");
-      const tag = createEl(
-        "span",
-        "block font-mono text-[9px] uppercase tracking-wider text-crimson font-semibold",
-        item.dateLabel || "ARSIP 0" + (idx + 1)
+      const capWrap = createEl(
+        "figcaption",
+        "pt-1 font-mono text-[8px] text-inkMuted truncate uppercase",
+        item.dateLabel || item.caption || "ARSIP " + padTwo(idx + 1)
       );
-      const cap = createEl(
-        "span",
-        "block font-editorial text-[11px] leading-snug text-ink mt-0.5 line-clamp-2",
-        item.caption || ""
-      );
-
-      capWrap.appendChild(tag);
-      capWrap.appendChild(cap);
       trigger.appendChild(capWrap);
 
       trigger.addEventListener("click", function () {
@@ -134,6 +140,7 @@
     state.imgEl = refs.imgEl || null;
     state.captionEl = refs.captionEl || null;
     state.metaEl = refs.metaEl || null;
+    state.counterEl = refs.counterEl || null;
 
     if (refs.gridEl) {
       renderGrid(refs.gridEl);

@@ -40,7 +40,8 @@
     if (!toastEl) return;
 
     toastEl.textContent = String(message || "");
-    toastEl.classList.remove("is-hidden");
+    toastEl.classList.remove("is-hidden", "is-visible");
+    void toastEl.offsetWidth;
     toastEl.classList.add("is-visible");
 
     if (toastTimerId) {

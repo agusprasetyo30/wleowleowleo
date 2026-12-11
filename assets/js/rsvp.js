@@ -15,12 +15,16 @@
 
   const STORAGE_WISHES_KEY = "gazette_local_wishes_v1";
   const STORAGE_COOLDOWN_KEY = "gazette_rsvp_last_submit_v1";
+  const DEFAULT_PAGE_SIZE = 6;
 
   const state = {
     endpoint: "",
     useLocalFallback: true,
     timeoutMs: 12000,
     cooldownMs: 15000,
+    pageSize: DEFAULT_PAGE_SIZE,
+    allWishes: [],
+    renderedCount: 0,
     seedWishes: [],
     isSubmitting: false,
     refs: {}
@@ -85,74 +89,146 @@
     } catch (_err) {}
   }
 
+  function createWishCard(item) {
+    const createEl = window.Gazette.utils.createEl;
+    const formatWishDate = window.Gazette.utils.formatWishDate;
+
+    const card = createEl("article", "border-b border-ink/20 pb-2 last:border-b-0");
+
+    const header = createEl("div", "flex items-center justify-between gap-2 mb-0.5");
+    const nameEl = createEl(
+      "h4",
+      "font-headline font-bold text-xs text-ink truncate",
+      item.guest_name || "Tamu Kehormatan"
+    );
+
+    const isHadir = item.attendance === "HADIR";
+    const badgeClass = isHadir
+      ? "font-mono text-[8px] px-1.5 py-0.5 rounded-sm shrink-0 bg-ink text-paper"
+      : "font-mono text-[8px] px-1.5 py-0.5 rounded-sm shrink-0 bg-paperDark text-crimson border border-crimson/40";
+    const guestCount = Number(item.guest_count) || 1;
+    const badgeText = isHadir
+      ? "HADIR • " + guestCount + " Org"
+      : "DOA DARI JAUH";
+    const badgeEl = createEl("span", badgeClass, badgeText);
+
+    header.appendChild(nameEl);
+    header.appendChild(badgeEl);
+
+    const msgEl = createEl(
+      "p",
+      "text-xs text-inkMuted leading-snug break-words whitespace-pre-line",
+      "“" + (item.message || "") + "”"
+    );
+
+    const dateEl = createEl(
+      "span",
+      "font-mono text-[8px] text-ink/50 block mt-0.5",
+      formatWishDate(item.timestamp)
+    );
+
+    card.appendChild(header);
+    card.appendChild(msgEl);
+    card.appendChild(dateEl);
+    return card;
+  }
+
+  function updatePaginationUI() {
+    const refs = state.refs;
+    if (!refs.paginationEl) return;
+
+    const total = state.allWishes.length;
+    const remaining = Math.max(0, total - state.renderedCount);
+    const hasMore = remaining > 0;
+    const canScrollTop = state.renderedCount > state.pageSize;
+
+    const showPagination = hasMore || canScrollTop;
+    refs.paginationEl.classList.toggle("hidden", !showPagination);
+    refs.paginationEl.classList.toggle("flex", showPagination);
+
+    if (refs.loadMoreBtn) {
+      refs.loadMoreBtn.classList.toggle("hidden", !hasMore);
+      if (hasMore) {
+        const nextBatch = Math.min(state.pageSize, remaining);
+        refs.loadMoreBtn.textContent =
+          "Muat " +
+          nextBatch +
+          " Ucapan Lainnya (" +
+          state.renderedCount +
+          " / " +
+          total +
+          ")";
+      }
+    }
+
+    if (refs.scrollTopBtn) {
+      refs.scrollTopBtn.classList.toggle("hidden", !canScrollTop);
+    }
+  }
+
+  function appendNextWishes() {
+    const listEl = state.refs.listEl;
+    if (!listEl) return;
+
+    const start = state.renderedCount;
+    const end = Math.min(state.allWishes.length, start + state.pageSize);
+    if (start >= end) {
+      updatePaginationUI();
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (let i = start; i < end; i += 1) {
+      fragment.appendChild(createWishCard(state.allWishes[i]));
+    }
+    listEl.appendChild(fragment);
+    state.renderedCount = end;
+    updatePaginationUI();
+  }
+
+  function scrollWishesSlideToTop() {
+    const listEl = state.refs.listEl;
+    const slideEl = listEl ? listEl.closest(".story-slide") : null;
+    if (!slideEl) return;
+
+    const prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    slideEl.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth"
+    });
+  }
+
   function renderWishes(wishes) {
     const listEl = state.refs.listEl;
     const countEl = state.refs.countEl;
     if (!listEl) return;
 
     const createEl = window.Gazette.utils.createEl;
-    const formatWishDate = window.Gazette.utils.formatWishDate;
 
     listEl.textContent = "";
 
     const safeList = Array.isArray(wishes) ? wishes : [];
+    state.allWishes = safeList;
+    state.renderedCount = 0;
+
     if (countEl) {
-      countEl.textContent = safeList.length + " ucapan";
+      countEl.textContent = safeList.length + " UCAPAN";
     }
 
     if (safeList.length === 0) {
       const empty = createEl(
         "p",
-        "font-editorial italic text-sm text-inkMuted text-center py-6 border border-dashed border-ink/30",
+        "font-editorial italic text-xs text-inkMuted text-center py-5 border border-dashed border-ink/30 rounded-sm",
         "Belum ada surat pembaca. Jadilah tamu pertama yang mengirimkan doa restu."
       );
       listEl.appendChild(empty);
+      updatePaginationUI();
       return;
     }
 
-    safeList.forEach(function (item) {
-      const card = createEl(
-        "article",
-        "border-b border-ink/25 pb-3 pt-2.5 first:pt-0 last:border-b-0"
-      );
-
-      const header = createEl("div", "flex items-start justify-between gap-2");
-      const nameEl = createEl(
-        "h4",
-        "font-headline font-bold text-[15px] leading-snug text-ink",
-        item.guest_name || "Tamu Kehormatan"
-      );
-
-      const isHadir = item.attendance === "HADIR";
-      const badgeClass = isHadir
-        ? "shrink-0 font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-ink text-paper"
-        : "shrink-0 font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 border border-ink/60 text-inkMuted";
-      const guestCount = Number(item.guest_count) || 1;
-      const badgeText = isHadir
-        ? "HADIR · " + guestCount + " ORANG"
-        : "DOA DARI JAUH";
-      const badgeEl = createEl("span", badgeClass, badgeText);
-
-      header.appendChild(nameEl);
-      header.appendChild(badgeEl);
-
-      const msgEl = createEl(
-        "p",
-        "font-editorial text-[13.5px] leading-relaxed text-ink mt-1.5 break-words whitespace-pre-line",
-        item.message || ""
-      );
-
-      const dateEl = createEl(
-        "p",
-        "font-mono text-[10px] text-inkMuted mt-1.5",
-        formatWishDate(item.timestamp)
-      );
-
-      card.appendChild(header);
-      card.appendChild(msgEl);
-      card.appendChild(dateEl);
-      listEl.appendChild(card);
-    });
+    appendNextWishes();
   }
 
   async function loadWishes() {
@@ -174,6 +250,9 @@
     }
 
     if (listEl && !listEl.children.length) {
+      state.allWishes = [];
+      state.renderedCount = 0;
+      updatePaginationUI();
       listEl.textContent = "";
       listEl.appendChild(
         createEl(
@@ -208,6 +287,9 @@
 
       renderWishes(rows);
     } catch (_err) {
+      state.allWishes = [];
+      state.renderedCount = 0;
+      updatePaginationUI();
       if (listEl) {
         listEl.textContent = "";
         listEl.appendChild(
@@ -402,6 +484,18 @@
     if (refs.refreshBtn) {
       refs.refreshBtn.addEventListener("click", function () {
         loadWishes();
+      });
+    }
+
+    if (refs.loadMoreBtn) {
+      refs.loadMoreBtn.addEventListener("click", function () {
+        appendNextWishes();
+      });
+    }
+
+    if (refs.scrollTopBtn) {
+      refs.scrollTopBtn.addEventListener("click", function () {
+        scrollWishesSlideToTop();
       });
     }
 

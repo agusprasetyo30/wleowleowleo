@@ -1,14 +1,15 @@
 /**
- * The Wedding Gazette — Manual-First 7-Slide Story Navigation Engine
+ * The Wedding Gazette — 7-Slide Story Navigation Engine
  *
- * Strict Manual-First Contract:
- * - Never auto-advances on open.
+ * Behavior Contract:
+ * - Auto-play starts when the guest opens the invitation (7500ms/slide on narrative slides 01–04).
+ * - Silent Hold on interactive slides (Slide 05 Jadwal, Slide 06 RSVP, Slide 07 Kado):
+ *   progress segment displays solid 100%, auto-advance pauses silently (no jarring toast/toggle flip),
+ *   and seamlessly resumes if the guest navigates back to Slides 01–04.
  * - Left tap (< 28% frame width) = Prev; Right tap (> 72% frame width) = Next.
  * - Ignores taps on interactive elements and text selection.
  * - Horizontal swipe requires X-axis dominance (|dx| >= 48 && |dx| > |dy| * 1.5)
  *   and ignores left-edge touches (x < 24px) to avoid iOS back-swipe conflicts.
- * - Optional AUTO toggle (7500ms/slide) auto-pauses on interactive slides
- *   (Slide 05 Jadwal, Slide 06 RSVP, Slide 07 Kado), when Lightbox opens, or tab hidden.
  */
 (function () {
   "use strict";
@@ -37,7 +38,9 @@
     progressSegments: [],
     indexButtons: [],
     autoToggleBtn: null,
-    autoToggleLabel: null
+    autoToggleIcon: null,
+    autoToggleLabel: null,
+    headerSectionLabel: null
   };
 
   function clearAutoTimer() {
@@ -50,12 +53,15 @@
   function updateAutoToggleUI() {
     if (!state.autoToggleBtn) return;
     state.autoToggleBtn.setAttribute("aria-pressed", String(state.isAutoPlaying));
-    if (state.autoToggleLabel) {
-      state.autoToggleLabel.textContent = state.isAutoPlaying ? "⏸ PAUSE" : "▶ AUTO";
+    if (state.autoToggleIcon) {
+      state.autoToggleIcon.textContent = state.isAutoPlaying ? "❚❚" : "▶";
     }
-    state.autoToggleBtn.classList.toggle("bg-crimson", state.isAutoPlaying);
+    if (state.autoToggleLabel) {
+      state.autoToggleLabel.textContent = state.isAutoPlaying ? "JEDA" : "AUTO";
+    }
+    state.autoToggleBtn.classList.toggle("bg-ink", state.isAutoPlaying);
     state.autoToggleBtn.classList.toggle("text-paper", state.isAutoPlaying);
-    state.autoToggleBtn.classList.toggle("border-crimson", state.isAutoPlaying);
+    state.autoToggleBtn.classList.toggle("border-ink", state.isAutoPlaying);
   }
 
   function updateProgressBars() {
@@ -65,7 +71,13 @@
       if (idx < state.currentIndex) {
         seg.classList.add("is-complete");
       } else if (idx === state.currentIndex) {
-        if (state.isAutoPlaying && !state.isLightboxOpen && !document.hidden) {
+        const shouldAnimate =
+          state.isAutoPlaying &&
+          !INTERACTIVE_SLIDES.has(state.currentIndex) &&
+          !state.isLightboxOpen &&
+          !document.hidden;
+
+        if (shouldAnimate) {
           // Force CSS keyframe restart cleanly
           void seg.offsetWidth;
           seg.classList.add("is-auto-running");
@@ -79,12 +91,11 @@
   function updateIndexButtons() {
     state.indexButtons.forEach(function (btn, idx) {
       const active = idx === state.currentIndex;
-      btn.classList.toggle("is-active", active);
+      btn.className = active
+        ? "index-btn py-1.5 px-0.5 rounded text-center font-mono text-[8px] sm:text-[9px] uppercase tracking-tight transition cursor-pointer bg-ink text-paper"
+        : "index-btn py-1.5 px-0.5 rounded text-center font-mono text-[8px] sm:text-[9px] uppercase tracking-tight transition cursor-pointer text-inkMuted hover:bg-ink/10";
       if (active) {
         btn.setAttribute("aria-current", "step");
-        if (typeof btn.scrollIntoView === "function") {
-          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        }
       } else {
         btn.removeAttribute("aria-current");
       }
@@ -93,9 +104,13 @@
 
   function scheduleNextAutoAdvance() {
     clearAutoTimer();
-    if (!state.isAutoPlaying || state.isLightboxOpen || document.hidden) return;
-    if (INTERACTIVE_SLIDES.has(state.currentIndex)) {
-      stopAutoPlay({ notify: false });
+    // Silent Hold on interactive slides (05-07): keep isAutoPlaying ON without advancing
+    if (
+      !state.isAutoPlaying ||
+      state.isLightboxOpen ||
+      document.hidden ||
+      INTERACTIVE_SLIDES.has(state.currentIndex)
+    ) {
       return;
     }
 
@@ -119,7 +134,7 @@
 
     if (wasRunning && opts.notify && window.Gazette.utils) {
       window.Gazette.utils.showToast(
-        opts.message || "Mode otomatis dijeda di halaman interaktif"
+        opts.message || "Mode baca manual aktif"
       );
     }
   }
@@ -128,25 +143,18 @@
     if (!state.isGateOpen) return;
 
     if (state.isAutoPlaying) {
-      stopAutoPlay({ notify: false });
+      stopAutoPlay({ notify: true, message: "Mode baca manual aktif" });
       return;
     }
-
-    if (INTERACTIVE_SLIDES.has(state.currentIndex)) {
-      if (window.Gazette.utils) {
-        window.Gazette.utils.showToast(
-          "Mode otomatis tidak aktif di halaman Jadwal, RSVP, dan Kado"
-        );
-      }
-      return;
-    }
-
-    if (state.isLightboxOpen) return;
 
     state.isAutoPlaying = true;
     updateAutoToggleUI();
     updateProgressBars();
     scheduleNextAutoAdvance();
+
+    if (window.Gazette.utils) {
+      window.Gazette.utils.showToast("Mode story otomatis aktif");
+    }
   }
 
   function goTo(targetIndex, options) {
@@ -161,8 +169,11 @@
       slide.classList.toggle("is-active", active);
       slide.setAttribute("aria-hidden", String(!active));
       if (active) {
-        const body = slide.querySelector(".gazette-slide-body");
-        if (body) body.scrollTop = 0;
+        slide.scrollTop = 0;
+        if (state.headerSectionLabel) {
+          state.headerSectionLabel.textContent =
+            slide.getAttribute("data-title") || "EDISI KHUSUS";
+        }
       }
     });
 
@@ -170,16 +181,9 @@
       window.Gazette.audio.playPaperFlip();
     }
 
-    if (state.isAutoPlaying && INTERACTIVE_SLIDES.has(clamped)) {
-      stopAutoPlay({
-        notify: true,
-        message: "Mode otomatis dijeda agar Anda leluasa membaca & mengisi halaman ini"
-      });
-    } else {
-      updateProgressBars();
-      if (state.isAutoPlaying) {
-        scheduleNextAutoAdvance();
-      }
+    updateProgressBars();
+    if (state.isAutoPlaying) {
+      scheduleNextAutoAdvance();
     }
 
     updateIndexButtons();
@@ -308,19 +312,26 @@
 
   function setLightboxOpen(isOpen) {
     state.isLightboxOpen = Boolean(isOpen);
-    if (state.isLightboxOpen && state.isAutoPlaying) {
-      stopAutoPlay({ notify: false });
+    if (!state.isAutoPlaying) return;
+
+    if (state.isLightboxOpen) {
+      clearAutoTimer();
+      const seg = state.progressSegments[state.currentIndex];
+      if (seg) seg.classList.add("is-auto-paused");
+    } else {
+      updateProgressBars();
+      scheduleNextAutoAdvance();
     }
   }
 
   function enter(initialSlideIndex) {
+    const startIndex = typeof initialSlideIndex === "number" ? initialSlideIndex : 0;
     state.isGateOpen = true;
-    state.isAutoPlaying = false;
+    // Start in AUTO mode (interactive slides 05-07 automatically hold silently)
+    state.isAutoPlaying = true;
     clearAutoTimer();
     updateAutoToggleUI();
-    goTo(typeof initialSlideIndex === "number" ? initialSlideIndex : 0, {
-      silent: true
-    });
+    goTo(startIndex, { silent: true });
   }
 
   function init(refs) {
@@ -329,12 +340,20 @@
     state.progressSegments = Array.prototype.slice.call(refs.progressSegments || []);
     state.indexButtons = Array.prototype.slice.call(refs.indexButtons || []);
     state.autoToggleBtn = refs.autoToggleBtn || null;
+    state.autoToggleIcon = refs.autoToggleIcon || null;
     state.autoToggleLabel = refs.autoToggleLabel || null;
+    state.headerSectionLabel = refs.headerSectionLabel || null;
     state.totalSlides = state.slides.length;
 
     if (state.autoToggleBtn) {
       state.autoToggleBtn.addEventListener("click", toggleAutoPlay);
     }
+
+    state.progressSegments.forEach(function (seg, idx) {
+      seg.addEventListener("click", function () {
+        if (state.isGateOpen) goTo(idx);
+      });
+    });
 
     state.indexButtons.forEach(function (btn, idx) {
       btn.addEventListener("click", function () {

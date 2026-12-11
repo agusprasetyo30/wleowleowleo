@@ -1,4 +1,4 @@
-/* The Wedding Gazette — Editorial Stylesheet (GitHub Pages Safe, Zero External Paths) */
+/* The Wedding Gazette — Editorial Stylesheet (Aligned with design-reference.html) */
 
 :root {
   --gazette-paper: #F4EFE6;
@@ -10,124 +10,101 @@
   --story-duration: 7500ms;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--gazette-desk);
-  color: var(--gazette-ink);
-  font-family: "Newsreader", Georgia, serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+/* Layered newsprint texture (zero external paths; keeps .newsprint-surface alias for admin.html) */
+.newsprint-bg,
+.newsprint-surface {
+  background-color: #F4EFE6;
+  background-image:
+    radial-gradient(rgba(21, 20, 18, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(21, 20, 18, 0.025) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(212, 198, 175, 0.18) 100%);
+  background-size: 16px 16px, 24px 24px, 100% 100%;
+  background-position: 0 0, 8px 8px, 0 0;
 }
 
-/* Mobile viewport height with 100vh fallback for older WebViews */
-.gazette-viewport {
+/* Classic monochrome newspaper photo treatment */
+.photo-gazette,
+.gazette-photo {
+  filter: grayscale(100%) contrast(1.12) sepia(12%);
+  transition: filter 0.4s ease, transform 0.5s ease;
+}
+
+.photo-gazette:hover,
+.gazette-photo:hover {
+  filter: grayscale(70%) contrast(1.08) sepia(8%);
+}
+
+/* Hide scrollbars inside slides while preserving touch vertical scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Accurate full mobile height & framed desktop story proportions */
+.app-height {
   height: 100vh;
   height: 100dvh;
-  overflow: hidden;
 }
-
-/* Newsprint paper surface with inline SVG grain (zero external asset requests) */
-.newsprint-surface {
-  background-color: var(--gazette-paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+@media (min-width: 768px) {
+  .app-height {
+    height: 90vh;
+    max-height: 840px;
+  }
 }
 
 .gazette-frame {
-  width: 100%;
-  max-width: 430px;
-  height: 100%;
   overscroll-behavior: contain;
 }
 
-/* Vintage newspaper rules */
+/* Newspaper double rules */
 .double-rule-y {
-  border-top: 2px solid var(--gazette-ink);
-  border-bottom: 1px solid var(--gazette-ink);
-  box-shadow: inset 0 3px 0 var(--gazette-paper), inset 0 4px 0 var(--gazette-ink);
+  border-top: 3px double #151412;
+  border-bottom: 3px double #151412;
 }
-
-.double-rule-top {
-  border-top: 3px double var(--gazette-ink);
-}
-
+.double-rule-b,
 .double-rule-bottom {
-  border-bottom: 3px double var(--gazette-ink);
+  border-bottom: 3px double #151412;
+}
+.double-rule-t,
+.double-rule-top {
+  border-top: 3px double #151412;
 }
 
-/* Vintage monochrome halftone-feel photo treatment */
-.gazette-photo {
-  filter: grayscale(100%) contrast(1.12) sepia(12%);
-  transition: filter 220ms ease;
+/* Slide reveal animation */
+@keyframes editorialReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.gazette-photo-wrap {
-  background-color: var(--gazette-paper-dark);
-  border: 1px solid var(--gazette-ink);
-}
-
-/* Editorial drop cap */
-.gazette-dropcap::first-letter {
-  float: left;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.8rem;
-  line-height: 0.85;
-  font-weight: 800;
-  padding-right: 0.35rem;
-  padding-top: 0.15rem;
-  color: var(--gazette-ink);
-}
-
-/* Slide containers */
-.gazette-slide {
+.story-slide {
   display: none;
-  flex-direction: column;
-  height: 100%;
-  width: 100%;
-}
-
-.gazette-slide.is-active {
-  display: flex;
-  animation: gazetteFadeSlide 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.gazette-slide-body {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   overscroll-behavior-y: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(21, 20, 18, 0.25) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.story-slide.is-active {
+  display: flex;
+  animation: editorialReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.gazette-slide-body::-webkit-scrollbar {
-  width: 4px;
-}
-
-.gazette-slide-body::-webkit-scrollbar-thumb {
-  background-color: rgba(21, 20, 18, 0.25);
-}
-
-/* Opening Gate transition */
-.opening-gate {
-  transition: opacity 280ms ease, transform 280ms ease;
-}
-
-.opening-gate.is-hidden {
+/* Opening Gate smooth exit transition */
+.opening-gate.is-hidden,
+.opening-hidden {
   opacity: 0;
+  transform: translateY(-16px) scale(1.02);
   pointer-events: none;
-  transform: translateY(-10px);
 }
 
-/* Top story progress segments */
-.story-progress-track {
-  background-color: rgba(21, 20, 18, 0.18);
-  height: 3px;
-  overflow: hidden;
-}
-
+/* Top story progress segments (IG Story style rounded pill tracks) */
 .story-progress-fill {
   height: 100%;
   width: 0%;
@@ -141,12 +118,10 @@ body {
 
 .story-progress-segment.is-current .story-progress-fill {
   width: 100%;
-  background-color: var(--gazette-crimson);
 }
 
 .story-progress-segment.is-auto-running .story-progress-fill {
   width: 0%;
-  background-color: var(--gazette-crimson);
   animation: storyProgressFill var(--story-duration) linear forwards;
 }
 
@@ -154,30 +129,69 @@ body {
   animation-play-state: paused;
 }
 
-/* Sticky Bottom Index Bar with iOS safe-area support */
+@keyframes storyProgressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Mini equalizer bars for global audio button */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  display: inline-block;
+  width: 2px;
+  height: 9px;
+  background-color: currentColor;
+  transform-origin: bottom;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+.eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.eq-bar:nth-child(3) {
+  animation-delay: 0.45s;
+}
+.eq-paused .eq-bar {
+  animation: none;
+  transform: scaleY(0.25);
+}
+
+/* Sticky Bottom Index Bar with iOS safe-area protection */
 .gazette-bottom-nav {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* Toast stamp-in animation */
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
 }
 
-.no-scrollbar::-webkit-scrollbar {
+.gazette-toast.is-hidden {
   display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.index-btn {
-  border: 1px solid transparent;
-  color: var(--gazette-ink-muted);
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-}
-
-.index-btn.is-active {
-  background-color: var(--gazette-ink);
-  color: var(--gazette-paper);
-  border-color: var(--gazette-ink);
+.gazette-toast.is-visible {
+  display: block;
+  animation: stampIn 0.25s ease-out forwards;
 }
 
 /* Accessible Lightbox Dialog */
@@ -190,36 +204,20 @@ body {
   width: 100%;
   height: 100%;
   border: none;
-  background: rgba(21, 20, 18, 0.94);
+  background: rgba(21, 20, 18, 0.92);
+  backdrop-filter: blur(4px);
   color: var(--gazette-paper);
 }
 
 .gazette-lightbox::backdrop {
-  background: rgba(21, 20, 18, 0.94);
+  background: rgba(21, 20, 18, 0.92);
 }
 
-/* Toast notification */
-.gazette-toast {
-  transition: opacity 200ms ease, transform 200ms ease;
-}
-
-.gazette-toast.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-.gazette-toast.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 10px);
-}
-
-/* Tabular numbers for countdown & stats */
+/* Tabular numbers & hidden honeypot */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Visually hidden honeypot field */
 .honeypot-field {
   position: absolute;
   left: -9999px;
@@ -229,30 +227,11 @@ body {
   pointer-events: none;
 }
 
-@keyframes gazetteFadeSlide {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes storyProgressFill {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .gazette-slide.is-active,
+  .story-slide.is-active,
   .opening-gate,
-  .gazette-toast,
+  .gazette-toast.is-visible,
+  .eq-bar,
   .story-progress-segment.is-auto-running .story-progress-fill {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

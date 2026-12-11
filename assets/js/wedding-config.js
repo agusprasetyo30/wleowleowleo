@@ -31,20 +31,20 @@ window.WEDDING_CONFIG = {
   },
 
   couple: {
-    groomShort: "Arga",
-    brideShort: "Nadira",
-    groomFull: "Arga Pratama Wijaya, S.Kom., M.T.",
+    groomShort: "Bleki",
+    brideShort: "Ocil",
+    groomFull: "Bleki Pratama Wijaya, S.Kom., M.T.",
     groomParents: "Putra pertama dari Bpk. Hendra Wijaya Kusuma & Ibu Ratna Sari Dewi",
     groomPhoto: "./assets/img/groom.webp",
     groomCaption: "Mempelai Pria · Surabaya",
-    brideFull: "Nadira Kusuma Putri, S.Ars.",
+    brideFull: "Ocil Kusuma Putri, S.Ars.",
     brideParents: "Putri kedua dari Bpk. Ir. Budi Santoso & Ibu Dra. Dewi Lestari",
     bridePhoto: "./assets/img/bride.webp",
     brideCaption: "Mempelai Wanita · Surabaya",
     coverPhoto: "./assets/img/cover.webp",
-    coverCaption: "Arga & Nadira — Potret prapernikahan di kawasan bersejarah Jalan Tunjungan, Surabaya.",
-    coverHeadline: "Arga & Nadira Memulai Babak Baru",
-    coverDeck: "Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami mengabarkan hari bahagia penyatuan dua keluarga.",
+    coverCaption: "Bleki & Ocil — Potret prapernikahan di kawasan bersejarah Jalan Tunjungan, Surabaya.",
+    coverHeadline: "Bleki & Ocil Memulai Babak Baru",
+    coverDeck: "Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami mengabarkan hari bahagia penyatuan dua keluBleki.",
     quote: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.",
     quoteSource: "Q.S. AR-RUM: 21"
   },
@@ -62,7 +62,7 @@ window.WEDDING_CONFIG = {
     dresscode: "Earth Tone / Monokrom",
     dresscodeNote: "Disarankan mengenakan nuansa krem, cokelat hangat, hitam, atau putih gading.",
     mapsUrl: "https://maps.google.com/?q=Hotel+Majapahit+Surabaya",
-    calendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Arga+%26+Nadira&dates=20270220T010000Z/20270220T070000Z&details=Akad+Nikah+%2808.00-10.00+WIB%29+%26+Resepsi+%2811.00-14.00+WIB%29+Arga+Pratama+Wijaya+%26+Nadira+Kusuma+Putri&location=Hotel+Majapahit+Surabaya%2C+Jl.+Tunjungan+No.+65%2C+Surabaya"
+    calendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Bleki+%26+Ocil&dates=20270220T010000Z/20270220T070000Z&details=Akad+Nikah+%2808.00-10.00+WIB%29+%26+Resepsi+%2811.00-14.00+WIB%29+Bleki+Pratama+Wijaya+%26+Ocil+Kusuma+Putri&location=Hotel+Majapahit+Surabaya%2C+Jl.+Tunjungan+No.+65%2C+Surabaya"
   },
 
   stats: [
@@ -101,8 +101,8 @@ window.WEDDING_CONFIG = {
     },
     {
       year: "2026",
-      title: "Lamaran & Restu Keluarga",
-      description: "Kedua keluarga besar bersilaturahmi di Surabaya, memohon doa restu menuju hari pernikahan."
+      title: "Lamaran & Restu KeluBleki",
+      description: "Kedua keluBleki besar bersilaturahmi di Surabaya, memohon doa restu menuju hari pernikahan."
     }
   ],
 
@@ -110,14 +110,14 @@ window.WEDDING_CONFIG = {
     {
       id: "gal-01",
       src: "./assets/img/gallery-01.webp",
-      alt: "Potret Arga dan Nadira di koridor klasik Surabaya",
+      alt: "Potret Bleki dan Ocil di koridor klasik Surabaya",
       caption: "Koridor Tua — Langkah pelan di bawah lengkung kolonial Jalan Tunjungan.",
       dateLabel: "ARSIP 01"
     },
     {
       id: "gal-02",
       src: "./assets/img/gallery-02.webp",
-      alt: "Arga dan Nadira berbincang di taman sore hari",
+      alt: "Bleki dan Ocil berbincang di taman sore hari",
       caption: "Sore di Taman — Percakapan sederhana yang tak pernah terasa singkat.",
       dateLabel: "ARSIP 02"
     },
@@ -131,21 +131,21 @@ window.WEDDING_CONFIG = {
     {
       id: "gal-04",
       src: "./assets/img/gallery-04.webp",
-      alt: "Potret hitam putih Arga dan Nadira saling menatap",
+      alt: "Potret hitam putih Bleki dan Ocil saling menatap",
       caption: "Satu Pandangan — Hening sejenak di tengah riuh kota Surabaya.",
       dateLabel: "ARSIP 04"
     },
     {
       id: "gal-05",
       src: "./assets/img/gallery-05.webp",
-      alt: "Arga dan Nadira berjalan bersama membawa buket bunga",
+      alt: "Bleki dan Ocil berjalan bersama membawa buket bunga",
       caption: "Bunga Kering — Nuansa klasik yang menjadi warna perayaan kami.",
       dateLabel: "ARSIP 05"
     },
     {
       id: "gal-06",
       src: "./assets/img/gallery-06.webp",
-      alt: "Potret akhir prapernikahan Arga dan Nadira",
+      alt: "Potret akhir prapernikahan Bleki dan Ocil",
       caption: "Menuju Februari — Menghitung hari menuju akad dan doa bersama.",
       dateLabel: "ARSIP 06"
     }
@@ -157,29 +157,42 @@ window.WEDDING_CONFIG = {
       {
         bank: "Bank Central Asia (BCA)",
         accountNumber: "0881234567",
-        accountHolder: "Arga Pratama Wijaya",
+        accountHolder: "Bleki Pratama Wijaya",
         note: "KCP Darmo Surabaya"
       },
       {
         bank: "Bank Mandiri",
         accountNumber: "1420098765432",
-        accountHolder: "Nadira Kusuma Putri",
+        accountHolder: "Ocil Kusuma Putri",
         note: "KCP Basuki Rahmat Surabaya"
       }
     ],
     physicalAddress: {
       title: "Kirim Kado Fisik",
-      recipient: "Arga Pratama Wijaya / Nadira Kusuma Putri",
+      recipient: "Bleki Pratama Wijaya / Ocil Kusuma Putri",
       phone: "0812-3456-7890",
       address: "Jl. Dharmawangsa Dalam Selatan No. 18, Airlangga, Kec. Gubeng, Kota Surabaya, Jawa Timur 60286"
     }
   },
 
   audio: {
-    bgmPath: "./assets/audio/bgm-vintage.mp3",
-    sfxPath: "./assets/audio/sfx-paper.mp3",
-    bgmVolume: 0.22,
-    sfxVolume: 0.35
+    bgmPath: "./assets/audio/bgm-rapsodi.mp3",
+    sfxPath: "./assets/audio/sfx-paper2.mp3",
+    bgmVolume: 0.4,
+    sfxVolume: 1
+  },
+
+  credit: {
+    enabled: true,
+    kicker: "IKLAN BARIS • POJOK REDAKSI",
+    headline: "Dibuat & Didesain Sendiri oleh Mempelai Pria",
+    body: "Iya, undangan ini dikoding sendiri (dengan revisi penuh cinta dari mempelai wanita). Butuh jasa bikin website atau aplikasi? Mumpung yang punya hajat masih terima order:",
+    // Opsional: ganti dengan gambar meme kucing (.webp/.jpg/.png/.gif); otomatis disembunyikan jika file belum ada
+    memeImage: "./assets/img/meme-cat.webp",
+    memeAlt: "Meme kucing redaksi mempelai pria",
+    memeCaption: "Fig. 07 — Tim IT",
+    ctaLabel: "Lihat Portofolio & Kontak",
+    ctaUrl: "https://agusprasetyo30.github.io/profile-site/"
   },
 
   seedWishes: [
@@ -188,11 +201,11 @@ window.WEDDING_CONFIG = {
       guest_name: "Bpk. Dr. Ir. Hendrawan Santoso, M.Sc.",
       attendance: "HADIR",
       guest_count: 2,
-      message: "Selamat menempuh hidup baru untuk Arga dan Nadira. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah, dan selalu rukun hingga menua bersama."
+      message: "Selamat menempuh hidup baru untuk Bleki dan Ocil. Semoga menjadi keluBleki yang sakinah, mawaddah, warahmah, dan selalu rukun hingga menua bersama."
     },
     {
       timestamp: "2027-01-14T16:40:00+07:00",
-      guest_name: "Rania Larasati & Keluarga",
+      guest_name: "Rania Larasati & KeluBleki",
       attendance: "DOA DARI JAUH",
       guest_count: 1,
       message: "Mohon maaf belum bisa hadir langsung ke Surabaya karena dinas di Jakarta. Doa terbaik selalu menyertai langkah baru kalian berdua!"

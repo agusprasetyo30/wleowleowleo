@@ -2,8 +2,9 @@
  * The Wedding Gazette — Audio Engine & Page Visibility API
  *
  * - Synchronous single-tap unlock for iOS Safari / WhatsApp WebView compliance.
- * - Sticky Mute/Unmute controlling both BGM and paper-flip SFX.
- * - Mandatory visibilitychange listener pausing BGM when hidden and resuming if unmuted.
+ * - Sticky Mute/Unmute controls BGM only (paper-flip SFX stays active).
+ * - Automatic BGM looping (native `loop` + `ended` fallback handler).
+ * - Mandatory visibilitychange listener pausing audio when hidden and resuming on return.
  * - Graceful Web Audio API vintage ambient chord & paper-flip fallback when local MP3s
  *   are short placeholders or unavailable (zero console errors).
  */
@@ -26,7 +27,8 @@
     synthIntervalId: null,
     synthStep: 0,
     muteBtn: null,
-    muteLabelEl: null
+    muteLabelEl: null,
+    audioEqEl: null
   };
 
   // Warm vintage jazz-ballad chord progression (Cmaj7 -> Am7 -> Fmaj7 -> G6)
@@ -99,7 +101,8 @@
 
   function playSynthPaperFlip() {
     const ctx = ensureAudioContext();
-    if (!ctx || state.isMuted || document.hidden) return;
+    // Paper-flip SFX ignores BGM mute state (only silenced when tab is hidden)
+    if (!ctx || document.hidden) return;
     if (ctx.state === "suspended") {
       ctx.resume().catch(function () {});
     }
@@ -141,13 +144,19 @@
     state.muteBtn.setAttribute("aria-pressed", String(state.isMuted));
     state.muteBtn.setAttribute(
       "aria-label",
-      state.isMuted ? "Aktifkan suara" : "Matikan suara"
+      state.isMuted ? "Aktifkan musik latar" : "Bisukan musik latar"
     );
 
     if (state.muteLabelEl) {
-      state.muteLabelEl.textContent = state.isMuted ? "BISU" : "SUARA";
+      state.muteLabelEl.textContent = state.isMuted ? "MUTE" : "ON";
     }
-    state.muteBtn.classList.toggle("opacity-60", state.isMuted);
+    if (state.audioEqEl) {
+      state.audioEqEl.classList.toggle("eq-paused", state.isMuted);
+    }
+
+    state.muteBtn.className = state.isMuted
+      ? "flex items-center gap-1.5 px-2 py-0.5 rounded border border-ink/30 bg-transparent text-inkMuted hover:bg-ink hover:text-paper transition cursor-pointer"
+      : "flex items-center gap-1.5 px-2 py-0.5 rounded border border-ink bg-ink text-paper hover:bg-crimson hover:border-crimson transition cursor-pointer";
   }
 
   function startPlayback() {
@@ -172,14 +181,14 @@
     }
   }
 
-  function pausePlayback() {
+  function pauseBgm(suspendContext) {
     if (state.bgmEl && !state.bgmEl.paused) {
       try {
         state.bgmEl.pause();
       } catch (_err) {}
     }
     stopSynthBgm();
-    if (state.audioCtx && state.audioCtx.state === "running") {
+    if (suspendContext && state.audioCtx && state.audioCtx.state === "running") {
       state.audioCtx.suspend().catch(function () {});
     }
   }
@@ -187,11 +196,16 @@
   function handleVisibilityChange() {
     if (!state.isUnlocked) return;
     if (document.hidden) {
-      pausePlayback();
-    } else if (!state.isMuted) {
+      pauseBgm(true);
+    } else {
       if (state.audioCtx && state.audioCtx.state === "suspended") {
-        state.audioCtx.resume().then(startPlayback).catch(function () {});
-      } else {
+        state.audioCtx
+          .resume()
+          .then(function () {
+            if (!state.isMuted) startPlayback();
+          })
+          .catch(function () {});
+      } else if (!state.isMuted) {
         startPlayback();
       }
     }
@@ -203,6 +217,7 @@
     state.sfxVolume = typeof cfg.sfxVolume === "number" ? cfg.sfxVolume : 0.35;
     state.muteBtn = ui && ui.muteBtn ? ui.muteBtn : null;
     state.muteLabelEl = ui && ui.muteLabelEl ? ui.muteLabelEl : null;
+    state.audioEqEl = ui && ui.audioEqEl ? ui.audioEqEl : null;
 
     if (cfg.bgmPath) {
       const bgm = new Audio();
@@ -216,6 +231,15 @@
           if (state.isUnlocked && !state.isMuted && !document.hidden) {
             startPlayback();
           }
+        }
+      });
+      bgm.addEventListener("ended", function () {
+        // Explicit loop fallback for mobile WebViews where `loop = true` can stall
+        if (!state.isUnlocked || state.isMuted || document.hidden) return;
+        bgm.currentTime = 0;
+        const p = bgm.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {});
         }
       });
       bgm.addEventListener("error", function () {
@@ -276,7 +300,8 @@
   }
 
   function playPaperFlip() {
-    if (!state.isUnlocked || state.isMuted || document.hidden) return;
+    // Paper-flip SFX stays active even when BGM is muted
+    if (!state.isUnlocked || document.hidden) return;
 
     if (state.hasRealSfx && state.sfxEl) {
       try {
@@ -305,7 +330,8 @@
     }
 
     if (state.isMuted) {
-      pausePlayback();
+      // Keep AudioContext running so paper-flip SFX remains instant
+      pauseBgm(false);
     } else if (state.isUnlocked) {
       if (state.audioCtx && state.audioCtx.state === "suspended") {
         state.audioCtx.resume().then(startPlayback).catch(function () {});
