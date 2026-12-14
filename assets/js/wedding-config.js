@@ -185,7 +185,7 @@ window.WEDDING_CONFIG = {
   credit: {
     enabled: true,
     kicker: "IKLAN BARIS • POJOK REDAKSI",
-    headline: "Dibuat & Didesain Sendiri oleh Mempelai Pria",
+    headline: "Dibuat & Didesain Sendiri oleh Mempelai Pria (Agus Prasetyo)",
     body: "Iya, undangan ini dikoding sendiri (dengan revisi penuh cinta dari mempelai wanita). Butuh jasa bikin website atau aplikasi? Mumpung yang punya hajat masih terima order:",
     // Opsional: ganti dengan gambar meme kucing (.webp/.jpg/.png/.gif); otomatis disembunyikan jika file belum ada
     memeImage: "./assets/img/meme-cat.webp",
